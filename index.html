@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Links</title>
+  <meta name="theme-color" content="#111114">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Links">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" id="syncBtn" type="button" title="Estado">
+      <span class="brand-mark"></span><span>Links</span><span class="sync-dot" id="syncDot"></span>
+    </button>
+    <div class="topbar-right">
+      <button class="text-btn" id="editBtn" type="button">Editar</button>
+      <button class="icon-btn" id="settingsBtn" type="button" aria-label="Ajustes">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="app">
+    <input class="search" id="search" type="search" placeholder="Buscar" autocomplete="off" hidden>
+    <div id="list"></div>
+    <p class="hint" id="hint">Tocá para copiar · Mantené para copiar con nombre</p>
+  </main>
+
+  <button class="fab" id="addBtn" type="button" hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    Agregar
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Editor -->
+  <dialog class="sheet" id="editor">
+    <form class="sheet-inner" id="editorForm" method="dialog">
+      <div class="sheet-head">
+        <h2 id="editorTitle">Nuevo link</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Cerrar">✕</button>
+      </div>
+      <label class="field"><span>Nombre</span><input id="fName" required maxlength="60" placeholder="Portfolio Motion" autocomplete="off"></label>
+      <label class="field"><span>URL</span><input id="fUrl" required inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://…" autocomplete="off"></label>
+      <label class="field"><span>Grupo</span><input id="fGroup" list="groupList" maxlength="40" placeholder="Perfil, Portfolios…" autocomplete="off"></label>
+      <datalist id="groupList"></datalist>
+      <p class="err" id="fErr"></p>
+      <div class="row">
+        <button class="btn danger" id="fDelete" type="button" hidden>Borrar</button>
+        <span class="grow"></span>
+        <button class="btn" type="button" data-close>Cancelar</button>
+        <button class="btn primary" id="fSave" type="submit">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Ajustes -->
+  <dialog class="sheet" id="settings">
+    <div class="sheet-inner">
+      <div class="sheet-head">
+        <h2>Conexión con GitHub</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Cerrar">✕</button>
+      </div>
+      <p class="muted small" id="cfgIntro">Copiar funciona sin nada. Para agregar o editar links, la app necesita un token que solo pueda escribir en el repo <b>volcalink</b>. Se guarda únicamente en este dispositivo.</p>
+      <ol class="steps small">
+        <li><a id="tokenLink" target="_blank" rel="noopener">Crear token en GitHub</a> → Repository access: <b>Only select repositories</b> → el repo <b>volcalink</b>.</li>
+        <li>En Permissions: <b>Contents → Read and write</b>. Generar y copiar.</li>
+        <li>Pegarlo acá abajo.</li>
+      </ol>
+      <label class="field"><span>Repo</span><input id="cfgRepo" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"></label>
+      <label class="field"><span>Token</span><input id="cfgToken" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="github_pat_…"></label>
+      <p class="small muted" id="cfgStatus"></p>
+      <div class="row">
+        <button class="btn" id="forgetBtn" type="button">Olvidar token</button>
+        <span class="grow"></span>
+        <button class="btn primary" id="cfgSave" type="button">Conectar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "links": [
+    { "id": "lnkdin", "name": "LinkedIn", "url": "https://www.linkedin.com/in/lautaroferrandi/", "group": "Perfil" },
+    { "id": "webprs", "name": "Web", "url": "https://www.lautaroferrandi.com/", "group": "Perfil" },
+    { "id": "portfo", "name": "Portfolio", "url": "https://drive.google.com/file/d/13n9EL4ddSjVRy8Q97C_i6yYUkNQMTVDt/view?usp=sharing", "group": "Portfolios" },
+    { "id": "paidpf", "name": "Paid Portfolio", "url": "https://drive.google.com/file/d/1vXmUjqizmE6-kymMwQKYbybZ45Cdek65/view?usp=sharing", "group": "Portfolios" },
+    { "id": "reelyt", "name": "Reel", "url": "https://www.youtube.com/watch?v=EUWv-Ozf-qo", "group": "Portfolios" }
+  ]
+}
